@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090f">
+  <title>Phone OTP Verification UI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-dot"></span> STRAND <b>· HTML</b> <i>· CSS</i> <em>· JS</em></div>
+      <div class="top-note">localhost / strand</div>
+      <div class="window-dots"><i></i><i></i><i></i></div>
+    </header>
+
+    <section class="demo-card" id="demoCard">
+      <div class="otp-view" id="otpView">
+        <h1>Check your phone</h1>
+        <p class="subtitle">Enter the 6-digit code we sent to +1 415 ••• •0142</p>
+
+        <form id="otpForm" novalidate>
+          <div class="otp-inputs" role="group" aria-label="Six digit verification code">
+            <input class="otp-digit" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1" autofocus>
+            <input class="otp-digit" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input class="otp-digit" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+            <input class="otp-digit" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+            <input class="otp-digit" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+            <input class="otp-digit" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+          </div>
+          <div class="progress"><span id="progressFill"></span></div>
+          <p class="status" id="status" aria-live="polite">Checking the code...</p>
+          <button class="resend" id="resendBtn" type="button" disabled>
+            <span class="clock">◷</span> <span id="resendText">Resend code in 0:29</span>
+          </button>
+        </form>
+      </div>
+
+      <section class="verified-view" id="verifiedView" hidden>
+        <div class="success-line"></div>
+        <h1>You're verified</h1>
+        <p>Your number is confirmed on this device.</p>
+        <div class="checkmark" aria-hidden="true">✓</div>
+        <button class="continue" id="continueBtn" type="button">Continue</button>
+      </section>
+    </section>
+
+    <section class="source-panels" aria-label="Code previews">
+      <article class="source-card html-code">
+        <h2><span>●</span> index.html</h2>
+        <pre><code>&lt;div class="otp-container"&gt;
+  &lt;h2&gt;Check your phone&lt;/h2&gt;
+  &lt;p&gt;Enter the 6-digit code...&lt;/p&gt;
+  &lt;div class="otp-inputs"&gt;
+    &lt;input maxlength="1"&gt;
+    &lt;input maxlength="1"&gt;
+    &lt;input maxlength="1"&gt;
+    &lt;input maxlength="1"&gt;
+    &lt;input maxlength="1"&gt;
+    &lt;input maxlength="1"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </article>
+      <article class="source-card css-code">
+        <h2><span>●</span> style.css</h2>
+        <pre><code>.otp-container {
+  background: #11121f;
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+}
+.otp-inputs {
+  display: flex;
+  gap: 8px;
+}
+.otp-inputs input {
+  width: 34px;
+  height: 40px;
+  border: 1px solid #292b46;
+  border-radius: 7px;
+  background: #171827;
+  color: white;
+  text-align: center;
+}</code></pre>
+      </article>
+      <article class="source-card js-code">
+        <h2><span>●</span> script.js</h2>
+        <pre><code>const inputs = document
+  .querySelectorAll(".otp-digit");
+
+inputs.forEach((input, index) =&gt; {
+  input.addEventListener("input", () =&gt; {
+    if (input.value &amp;&amp; index &lt; 5) {
+      inputs[index + 1].focus();
+    }
+  });
+});</code></pre>
+      </article>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
